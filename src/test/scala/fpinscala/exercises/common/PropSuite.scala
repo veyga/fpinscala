@@ -39,4 +39,5 @@ trait PropSuite extends FunSuite:
         println(s"${test.name}: + OK, property ${status.toString.toLowerCase}, ran $n tests.")
         Success(())
       case Falsified(msg) =>
-        Try(fail(msg.string)(test.location))
+        val summary = msg.string.linesIterator.take(2).mkString("\n")
+        Try(fail(summary)(test.location))

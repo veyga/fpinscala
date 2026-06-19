@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+  
+scala-cli test . \
+  --suppress-outdated-dependency-warning \
+  --test-only 'fpinscala.exercises.gettingstarted.GettingStartedSuite'
+

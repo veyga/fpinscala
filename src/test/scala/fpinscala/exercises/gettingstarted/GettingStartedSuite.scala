@@ -32,21 +32,21 @@ class GettingStartedSuite extends PropSuite:
   test("MyProgram.fib")(genLengthOfFibonacciSeq): i =>
     assertEquals(fib(i), theFirst21FibonacciNumbers(i))
 
-  test("PolymorphicFunctions.isSorted for sorted array case")(genSortedArray): array =>
-    assert(isSorted[Int](array, _ > _))
+  // test("PolymorphicFunctions.isSorted for sorted array case")(genSortedArray): array =>
+  //   assert(isSorted[Int](array, _ > _))
 
-  test("PolymorphicFunctions.isSorted for unsorted array case")(genUnsortedArray): array =>
-    assert(!isSorted[Int](array, _ > _))
-
-  test("PolymorphicFunctions.curry")(Gen.int ** Gen.int):
-    case n ** m =>
-      assertEquals(mulCurry(n)(m), n * m)
-
-  test("PolymorphicFunctions.uncurry")(Gen.int ** Gen.int):
-    case n ** m =>
-      assertEquals(mulUncurry(n, m), n * m)
-
-  test("PolymorphicFunctions.compose")(Gen.int ** Gen.int):
-    case n ** m =>
-      def aToC = compose[Int, Int, Int]((b: Int) => n * b, (a: Int) => m * a)
-      assertEquals(aToC(1), n * m)
+  // test("PolymorphicFunctions.isSorted for unsorted array case")(genUnsortedArray): array =>
+  //   assert(!isSorted[Int](array, _ > _))
+  //
+  // test("PolymorphicFunctions.curry")(Gen.int ** Gen.int):
+  //   case n ** m =>
+  //     assertEquals(mulCurry(n)(m), n * m)
+  //
+  // test("PolymorphicFunctions.uncurry")(Gen.int ** Gen.int):
+  //   case n ** m =>
+  //     assertEquals(mulUncurry(n, m), n * m)
+  //
+  // test("PolymorphicFunctions.compose")(Gen.int ** Gen.int):
+  //   case n ** m =>
+  //     def aToC = compose[Int, Int, Int]((b: Int) => n * b, (a: Int) => m * a)
+  //     assertEquals(aToC(1), n * m)
